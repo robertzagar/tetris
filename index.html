@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, minimal-ui">
-  <link rel="manifest" href="manifest.json">
+  <link rel="manifest" href="manifest.json?v=2">
   <title>Tetris PWA</title>
   <link rel="stylesheet" href="style.css?v=3">
 </head>
@@ -24,8 +24,25 @@
     <button id="drop" class="control-btn">Drop</button>
     <button id="pause" class="control-btn">Pause</button>
     <button id="restart" class="control-btn">Restart</button>
+    <button id="install-btn" class="control-btn" style="display:none;background:#0e4f5c;border-color:#00ffff;">Install</button>
   </div>
   <script src="game.js"></script>
-  <script>if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");</script>
+  <script>
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js");
+    let deferredPrompt;
+    const installBtn = document.getElementById("install-btn");
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      installBtn.style.display = "block";
+    });
+    installBtn.addEventListener("click", async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      installBtn.style.display = "none";
+    });
+  </script>
 </body>
 </html>
