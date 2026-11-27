@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, minimal-ui">
+  <link rel="manifest" href="manifest.json">
+  <title>Tetris PWA</title>
+  <link rel="stylesheet" href="style.css?v=3">
+</head>
+<body>
+  <div id="hud" class="hud-container">
+    <div class="score">Score: <span id="score">0</span></div>
+    <div class="level">Level: <span id="level">1</span></div>
+    <div class="lines">Lines: <span id="lines">0</span></div>
+    <div class="next" style="flex: 1; text-align: right;">
+      <canvas id="next" width="120" height="60"></canvas>
+    </div>
+  </div>
+  <canvas id="playfield" width="240" height="480"></canvas>
+  <div id="controls">
+    <button id="rotate" class="control-btn">Rotate</button>
+    <button id="left" class="control-btn">Left</button>
+    <button id="right" class="control-btn">Right</button>
+    <button id="drop" class="control-btn">Drop</button>
+    <button id="pause" class="control-btn">Pause</button>
+    <button id="restart" class="control-btn">Restart</button>
+  </div>
+  <script src="game.js"></script>
+  <script>if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");</script>
+</body>
+</html>
