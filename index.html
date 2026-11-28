@@ -12,6 +12,7 @@
     <div class="score">Score: <span id="score">0</span></div>
     <div class="level">Level: <span id="level">1</span></div>
     <div class="lines">Lines: <span id="lines">0</span></div>
+    <div class="best" style="color:#ffd700;">Best: <span id="highScore">0</span></div>
     <div class="next" style="flex: 1; text-align: right;">
       <canvas id="next" width="120" height="60"></canvas>
     </div>
@@ -26,7 +27,7 @@
     <button id="restart" class="control-btn">Restart</button>
     <button id="install-btn" class="control-btn" style="display:none;background:#0e4f5c;border-color:#00ffff;">Install</button>
   </div>
-  <script src="game.js"></script>
+  <script src="game.js?v=4"></script>
   <script>
     if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js");
     let deferredPrompt;

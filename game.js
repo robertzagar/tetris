@@ -3,6 +3,7 @@ const ctx = canvas.getContext('2d');
 const scoreDisplay = document.getElementById('score');
 const levelDisplay = document.getElementById('level');
 const linesDisplay = document.getElementById('lines');
+const highScoreDisplay = document.getElementById('highScore');
 const nextCanvas = document.getElementById('next');
 const nextCtx = nextCanvas.getContext('2d');
 const rotateBtn = document.getElementById('rotate');
@@ -16,6 +17,7 @@ let gameLoop;
 let score = 0;
 let level = 1;
 let linesCleared = 0;
+let highScore = parseInt(localStorage.getItem('tetrisHighScore')) || 0;
 let gameOver = false;
 
 // Game state
@@ -71,6 +73,8 @@ function updateHUD() {
   scoreDisplay.textContent = score;
   levelDisplay.textContent = level;
   linesDisplay.textContent = linesCleared;
+  if (score > highScore) { highScore = score; localStorage.setItem('tetrisHighScore', highScore); }
+  if (highScoreDisplay) highScoreDisplay.textContent = highScore;
   drawNextPiece();
 }
 
@@ -307,6 +311,7 @@ function hardDrop() {
   lockPiece();
   clearLines();
   spawnNewPiece();
+  if (checkCollision(currentPiece)) { gameOver = true; showGameOver(); }
 }
 
 function showGameOver() {
@@ -322,6 +327,7 @@ function showGameOver() {
   overlay.innerHTML = `
     <h2>Game Over</h2>
     <p>Score: ${score}</p>
+    <p style="color:#ffd700;margin-top:6px;">Best: ${highScore}</p>
     <button id="restart">Restart</button>
   `;
   document.body.appendChild(overlay);
