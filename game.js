@@ -81,7 +81,7 @@ function updateHUD() {
 function drawNextPiece() {
   nextCtx.clearRect(0, 0, nextCanvas.width, nextCanvas.height);
   if (!nextPiece) return;
-  const sz = 16, ox = Math.floor((nextCanvas.width - nextPiece.shape.length * sz) / 2), oy = Math.floor((nextCanvas.height - nextPiece.shape.length * sz) / 2);
+  const sz = 12, ox = Math.floor((nextCanvas.width - nextPiece.shape.length * sz) / 2), oy = Math.floor((nextCanvas.height - nextPiece.shape.length * sz) / 2);
   for (let row = 0; row < nextPiece.shape.length; row++) {
     for (let col = 0; col < nextPiece.shape[row].length; col++) {
       if (nextPiece.shape[row][col] !== 0) {

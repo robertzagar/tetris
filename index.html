@@ -5,16 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, minimal-ui">
   <link rel="manifest" href="manifest.json?v=2">
   <title>Tetris PWA</title>
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
   <div id="hud" class="hud-container">
-    <div class="score">Score: <span id="score">0</span></div>
-    <div class="level">Level: <span id="level">1</span></div>
-    <div class="lines">Lines: <span id="lines">0</span></div>
-    <div class="best" style="color:#ffd700;">Best: <span id="highScore">0</span></div>
-    <div class="next" style="flex: 1; text-align: right;">
-      <canvas id="next" width="120" height="60"></canvas>
+    <div class="stats-grid">
+      <div>Score: <span id="score">0</span></div>
+      <div style="color:#ffd700;">Best: <span id="highScore">0</span></div>
+      <div>Level: <span id="level">1</span></div>
+      <div>Lines: <span id="lines">0</span></div>
+    </div>
+    <div class="next">
+      <canvas id="next" width="68" height="44"></canvas>
     </div>
   </div>
   <canvas id="playfield" width="240" height="480"></canvas>
@@ -27,7 +29,7 @@
     <button id="restart" class="control-btn">Restart</button>
     <button id="install-btn" class="control-btn" style="display:none;background:#0e4f5c;border-color:#00ffff;">Install</button>
   </div>
-  <script src="game.js?v=4"></script>
+  <script src="game.js?v=5"></script>
   <script>
     if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js");
     let deferredPrompt;
