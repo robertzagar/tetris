@@ -31,7 +31,7 @@
   </div>
   <script src="game.js?v=5"></script>
   <script>
-    if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js");
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js"); navigator.serviceWorker.addEventListener("controllerchange", () => location.reload());
     let deferredPrompt;
     const installBtn = document.getElementById("install-btn");
     window.addEventListener("beforeinstallprompt", (e) => {
