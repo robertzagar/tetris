@@ -8,7 +8,7 @@ An installable, offline-capable Progressive Web App (PWA) Tetris game built with
 * **Offline PWA:** Installable directly from Chrome (`Install app` / `Install` button) with Service Worker caching so it works 100% offline.
 
 ### Play & Install
-1. Open **[https://github.io](https://github.io)** in Chrome on Android.
+1. Open **[https://robertzagar.github.io/tetris/](https://robertzagar.github.io/tetris/)** in Chrome on Android.
 2. Tap **Install** (or Chrome menu -> **Install app**) to add it to your home screen as a standalone offline app.
 
 ---
